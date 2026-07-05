@@ -1,0 +1,14 @@
+{
+  "name": "Red VZLA · Ayuda para Venezuela",
+  "short_name": "Red VZLA",
+  "description": "Coordina donaciones y ayuda tras el terremoto en Venezuela.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#4A2E7A",
+  "theme_color": "#4A2E7A",
+  "lang": "es-VE",
+  "icons": [
+    { "src": "favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "og-image.png", "sizes": "1200x630", "type": "image/png", "purpose": "any" }
+  ]
+}

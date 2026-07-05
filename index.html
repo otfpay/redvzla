@@ -1,0 +1,839 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#4A2E7A">
+
+<!-- ===================== SEO ===================== -->
+<title>Red VZLA · Ayuda para Venezuela | Donaciones tras el terremoto</title>
+<meta name="description" content="Red VZLA coordina la ayuda tras el terremoto en Venezuela: conecta a quien quiere donar con quien necesita comida, agua e insumos. Dona o pide ayuda en minutos. Que la ayuda llegue, sin duplicados y con orden.">
+<meta name="keywords" content="ayuda Venezuela, donaciones Venezuela, terremoto Venezuela, ayuda humanitaria, donar comida Venezuela, voluntariado Venezuela, centros de acopio, damnificados, solidaridad Venezuela, Red VZLA">
+<meta name="author" content="Red VZLA">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="language" content="Spanish">
+<meta name="geo.region" content="VE">
+<meta name="geo.placename" content="Venezuela">
+<link rel="canonical" href="https://redvzla.org/">
+
+<!-- Open Graph (Facebook, WhatsApp, LinkedIn) -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Red VZLA">
+<meta property="og:locale" content="es_VE">
+<meta property="og:url" content="https://redvzla.org/">
+<meta property="og:title" content="Red VZLA · Ayuda para Venezuela tras el terremoto">
+<meta property="og:description" content="Conecta a quien quiere donar con quien necesita ayuda. Dona o pide ayuda en minutos. Sumemos para que la ayuda llegue a todos. 💛💙❤️">
+<meta property="og:image" content="https://redvzla.org/og-image.png">
+<meta property="og:image:secure_url" content="https://redvzla.org/og-image.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Red VZLA - Ayuda para Venezuela">
+
+<!-- Twitter / X -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Red VZLA · Ayuda para Venezuela tras el terremoto">
+<meta name="twitter:description" content="Conecta a quien quiere donar con quien necesita ayuda. Dona o pide ayuda en minutos. 💛💙❤️">
+<meta name="twitter:image" content="https://redvzla.org/og-image.png">
+<meta name="twitter:image:alt" content="Red VZLA - Ayuda para Venezuela">
+
+<!-- Iconos -->
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="og-image.png">
+<link rel="manifest" href="manifest.webmanifest">
+
+<!-- Datos estructurados -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "NGO",
+      "name": "Red VZLA",
+      "alternateName": "redvzla.org",
+      "url": "https://redvzla.org/",
+      "logo": "https://redvzla.org/og-image.png",
+      "image": "https://redvzla.org/og-image.png",
+      "email": "redvzlaorg@gmail.com",
+      "description": "Plataforma solidaria que coordina donaciones y ayuda tras el terremoto en Venezuela, conectando donantes, cocinas y puntos de reparto.",
+      "areaServed": { "@type": "Country", "name": "Venezuela" },
+      "keywords": "ayuda Venezuela, donaciones, terremoto, ayuda humanitaria, solidaridad"
+    },
+    {
+      "@type": "WebSite",
+      "name": "Red VZLA",
+      "url": "https://redvzla.org/",
+      "inLanguage": "es-VE"
+    }
+  ]
+}
+</script>
+<!-- =================== FIN SEO =================== -->
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+:root{
+  --acc:#6B4E9E; --acc-d:#4A2E7A; --acc-l:#EFE9F7; --bg:#F6F4FB; --card:#FFFFFF;
+  --text:#22222b; --muted:#6b6b78; --border:#e4e0ee; --ok:#1f9d55; --ok-bg:#e3f5ec;
+  --warn:#b8860b; --warn-bg:#fbf3dd; --danger:#c0392b; --danger-bg:#fbe6e3; --blue:#2b6cb0; --blue-bg:#e6f0fa;
+  --wa:#25d366; --safe-b:env(safe-area-inset-bottom,0px);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);font-size:16px;line-height:1.4;padding-bottom:calc(78px + var(--safe-b))}
+button{font-family:inherit}
+a{text-decoration:none}
+header{background:linear-gradient(90deg,var(--acc-d),var(--acc));color:#fff;padding:10px 14px;position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.brand{flex:1;min-width:120px;line-height:1.05}
+.brand b{font-size:17px;font-weight:800}
+.brand small{display:block;font-size:10.5px;opacity:.8;letter-spacing:.5px}
+.chip{font-size:11px;background:rgba(255,255,255,.16);padding:5px 9px;border-radius:20px;display:flex;align-items:center;gap:6px;white-space:nowrap;color:#fff;border:0;cursor:pointer}
+.dot{width:8px;height:8px;border-radius:50%;background:#ffd24d;flex:none}
+.dot.on{background:#7dffa1}
+nav{display:flex;gap:6px;background:var(--card);padding:9px 12px;overflow-x:auto;border-bottom:1px solid var(--border);position:sticky;top:56px;z-index:15;-webkit-overflow-scrolling:touch}
+nav::-webkit-scrollbar{display:none}
+nav button{border:1px solid var(--border);background:#fff;padding:9px 15px;border-radius:22px;font-size:14px;color:var(--muted);cursor:pointer;white-space:nowrap;font-weight:600;min-height:40px}
+nav button.active{background:var(--acc);color:#fff;border-color:var(--acc)}
+main{padding:16px 14px 24px;max-width:900px;margin:0 auto}
+h2.section{font-size:20px;color:var(--acc-d);margin:2px 0 2px}
+.section-sub{color:var(--muted);font-size:13px;margin:0 0 14px}
+.note{background:var(--acc-l);border:1px solid var(--border);border-radius:12px;padding:11px 13px;font-size:13px;color:var(--acc-d);margin-bottom:14px}
+/* home */
+.hero{background:linear-gradient(135deg,var(--acc-d),var(--acc));color:#fff;border-radius:18px;padding:18px;margin-bottom:16px}
+.hero h2{margin:0;font-size:22px}
+.hero p{margin:4px 0 0;font-size:13px;opacity:.9}
+.quickgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:14px 0 22px}
+.quick{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:14px;text-align:left;font-weight:700;color:var(--acc-d);cursor:pointer;font-size:14px;display:flex;flex-direction:column;gap:6px;min-height:64px}
+.quick .ico{font-size:22px}
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:22px}
+.kpi{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:13px 14px;cursor:pointer;transition:transform .08s}
+.kpi:active{transform:scale(.96)}
+.kpi .n{font-size:26px;font-weight:800;color:var(--acc-d);line-height:1}
+.kpi .l{font-size:12px;color:var(--muted);margin-top:5px}
+.kpi .go{font-size:10.5px;color:var(--acc);margin-top:6px;font-weight:700}
+.kpi.alert .n{color:var(--danger)}
+.search{width:100%;padding:12px 14px;border:1px solid var(--border);border-radius:12px;font-size:16px;margin-bottom:10px;background:#fff}
+.filterchip{display:inline-flex;align-items:center;gap:8px;background:var(--acc);color:#fff;padding:8px 12px;border-radius:20px;font-size:13px;font-weight:600;margin-bottom:12px;cursor:pointer;border:0}
+.list{display:grid;grid-template-columns:1fr;gap:11px}
+.rec{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:14px;box-shadow:0 1px 2px rgba(60,40,90,.04)}
+.rec-top{display:flex;align-items:flex-start;gap:8px;margin-bottom:8px}
+.rec-title{font-size:16px;font-weight:700;color:var(--text);flex:1;line-height:1.25}
+.rec-code{font-size:11px;color:var(--muted);font-weight:600;margin-top:2px}
+.rec-badges{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.meta{display:flex;flex-wrap:wrap;gap:4px 16px;margin:6px 0 2px}
+.meta div{font-size:13.5px;color:var(--text)}
+.meta span{color:var(--muted)}
+.rec-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.badge{display:inline-block;padding:4px 10px;border-radius:20px;font-size:11.5px;font-weight:700;white-space:nowrap}
+.b-ok{background:var(--ok-bg);color:var(--ok)} .b-warn{background:var(--warn-bg);color:var(--warn)}
+.b-danger{background:var(--danger-bg);color:var(--danger)} .b-blue{background:var(--blue-bg);color:var(--blue)}
+.b-gray{background:#eee;color:#666} .b-admin{background:#efe6fb;color:var(--acc-d)}
+.btn{border:0;background:var(--acc);color:#fff;padding:11px 16px;border-radius:11px;font-size:15px;font-weight:600;cursor:pointer;min-height:44px;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.btn:active{transform:scale(.97)}
+.btn.gray{background:#eef;color:var(--acc-d)}
+.btn.wa{background:var(--wa);color:#fff}
+.btn.map{background:#eef;color:var(--acc-d)}
+.btn.sm{padding:9px 13px;font-size:13.5px;min-height:40px;flex:1}
+.btn.wide{width:100%}
+.empty{padding:40px 16px;text-align:center;color:var(--muted);background:var(--card);border:1px dashed var(--border);border-radius:14px}
+.fab{position:fixed;right:16px;bottom:calc(20px + var(--safe-b));z-index:30;width:60px;height:60px;border-radius:50%;background:var(--acc);color:#fff;font-size:30px;border:0;box-shadow:0 8px 22px rgba(74,46,122,.45);cursor:pointer;display:none;align-items:center;justify-content:center;line-height:1}
+.fab:active{transform:scale(.94)}
+.overlay{position:fixed;inset:0;background:rgba(30,20,50,.5);display:none;align-items:flex-end;justify-content:center;z-index:50}
+.overlay.show{display:flex}
+.modal{background:#fff;border-radius:20px 20px 0 0;width:100%;max-width:560px;padding:18px 18px calc(20px + var(--safe-b));max-height:92vh;overflow:auto;animation:up .22s ease}
+@keyframes up{from{transform:translateY(100%)}to{transform:translateY(0)}}
+.modal h3{margin:2px 0 14px;color:var(--acc-d);font-size:18px}
+.grab{width:40px;height:4px;background:#d8d2e6;border-radius:3px;margin:0 auto 12px}
+.field{margin-bottom:13px}
+.field label{display:block;font-size:13px;color:var(--muted);margin-bottom:5px;font-weight:600}
+.field input,.field select,.field textarea{width:100%;padding:12px 13px;border:1.5px solid #c7bfdd;border-radius:11px;font-size:16px;font-family:inherit;background:#fff;color:var(--text)}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--acc)}
+.daysel{display:flex;gap:6px;flex-wrap:wrap}
+.dchip{border:1.5px solid #c7bfdd;background:#fff;color:var(--muted);border-radius:10px;padding:9px 0;flex:1;min-width:38px;font-weight:700;font-size:13px;cursor:pointer}
+.dchip.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+.field textarea{min-height:64px;resize:vertical}
+.modal-actions{display:flex;gap:10px;margin-top:8px}
+.modal-actions .btn{flex:1}
+.footer{text-align:center;color:var(--muted);font-size:12px;padding:22px 10px 6px}
+.footer b{color:var(--acc)}
+.gate{position:fixed;inset:0;background:linear-gradient(160deg,var(--acc-d),var(--acc));color:#fff;display:none;flex-direction:column;align-items:center;justify-content:center;gap:15px;z-index:60;padding:28px;text-align:center}
+#gateLogin input{padding:14px 16px;border-radius:12px;border:0;font-size:17px;text-align:center;width:100%;max-width:260px}
+.gate .btn{width:100%;max-width:260px;background:#fff;color:var(--acc-d)}
+.gate .dom{font-size:13px;opacity:.85;letter-spacing:1px}
+.bigbtn{width:100%;padding:16px;border-radius:14px;font-size:16px;font-weight:800;border:0;cursor:pointer}
+.bigbtn:active{transform:scale(.98)}
+.bigbtn.donar{background:#FCE300;color:#4a2e7a}
+.bigbtn.ayuda{background:#CF142B;color:#fff}
+.gate .link{background:transparent;border:0;color:#fff;text-decoration:underline;font-size:14px;cursor:pointer;margin-top:2px}
+.gatecard{background:#fff;color:var(--text);border-radius:16px;padding:18px;width:100%;max-height:84vh;overflow:auto;text-align:left}
+.gatecard h3{margin:0 0 12px;color:var(--acc-d);font-size:18px}
+.tworow{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px}
+.gatefoot{position:absolute;bottom:calc(12px + var(--safe-b));left:0;right:0;text-align:center;font-size:12px;line-height:1.5;color:rgba(255,255,255,.85);padding:0 16px}
+.gatefoot a{color:#fff}
+.hint{font-size:13px}
+@media(min-width:720px){
+  .brand b{font-size:19px}
+  .quickgrid{grid-template-columns:repeat(4,1fr)}
+  .cards{grid-template-columns:repeat(auto-fill,minmax(160px,1fr))}
+  .list{grid-template-columns:repeat(auto-fill,minmax(320px,1fr))}
+  .fab{width:56px;height:56px;font-size:28px}
+}
+</style>
+</head>
+<body>
+
+<!-- ============ CONFIGURACIÓN (editar aquí) ============ -->
+<script>
+const CONFIG = {
+  SITE: { nombre: "Red VZLA", dominio: "redvzla.org", lema: "Conectamos a quien quiere ayudar con quien lo necesita", contacto: "redvzlaorg@gmail.com" },
+  // Correo que recibe copia de cada solicitud pública (donar / ayuda). Deja "" para no enviar correo.
+  NOTIFY_EMAIL: "online0817@gmail.com",
+  // Pega aquí los datos de tu proyecto Supabase (ver GUIA_DESPLIEGUE.md).
+  // Vacíos = MODO DEMO (datos solo en este dispositivo). Para varios coordinadores en vivo, llénalos.
+  SUPABASE_URL: "https://asltaeyzzpyodvojkdnb.supabase.co",
+  SUPABASE_ANON_KEY: "sb_publishable_xnnJwH82ZxSxAbyMomY0Vg_11RGe3nZ",
+  // Súper administrador inicial. Con este PIN entras la primera vez y creas a los demás usuarios.
+  // CAMBIA el PIN antes de compartir la app.
+  SUPER_ADMIN: { nombre: "Administrador", pin: "2112" }
+};
+</script>
+
+<div class="gate" id="gate">
+  <div id="gateHome" style="display:flex;flex-direction:column;align-items:center;gap:13px;width:100%;max-width:340px">
+    <svg viewBox="0 0 100 100" style="width:70px;height:70px" role="img" aria-label="corazon Venezuela"><defs><clipPath id="hclip2"><path d="M50 88 C 8 56, 2 30, 24 18 C 39 10, 50 24, 50 24 C 50 24, 61 10, 76 18 C 98 30, 92 56, 50 88 Z"/></clipPath></defs><g clip-path="url(#hclip2)"><rect x="0" y="0" width="100" height="37" fill="#FCE300"/><rect x="0" y="37" width="100" height="25" fill="#00247D"/><rect x="0" y="62" width="100" height="38" fill="#CF142B"/></g><g fill="#fff" font-size="7" text-anchor="middle" dominant-baseline="central"><text x="27" y="47.5">★</text><text x="33.6" y="46">★</text><text x="40.1" y="45">★</text><text x="46.7" y="44.4">★</text><text x="53.3" y="44.4">★</text><text x="59.9" y="45">★</text><text x="66.4" y="46">★</text><text x="73" y="47.5">★</text></g><path d="M50 88 C 8 56, 2 30, 24 18 C 39 10, 50 24, 50 24 C 50 24, 61 10, 76 18 C 98 30, 92 56, 50 88 Z" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="2"/></svg>
+    <div style="font-size:24px;font-weight:800;line-height:1.05">Red VZLA</div>
+    <div class="dom">redvzla.org</div>
+    <div style="font-size:13px;opacity:.9">Conectamos a quien quiere ayudar con quien lo necesita</div>
+    <button class="bigbtn donar" onclick="openPublic('donar')">💛 ¿Quieres donar?</button>
+    <button class="bigbtn ayuda" onclick="openPublic('ayuda')">🆘 ¿Necesitas ayuda?</button>
+    <button class="link" onclick="showLogin()">Soy coordinador →</button>
+  </div>
+  <div id="gateLogin" style="display:none;flex-direction:column;align-items:center;gap:13px;width:100%;max-width:300px">
+    <div style="font-size:20px;font-weight:800">Acceso coordinador</div>
+    <div>Ingresa tu PIN</div>
+    <input id="gateInput" type="password" inputmode="text" placeholder="PIN" autocomplete="off" onkeydown="if(event.key==='Enter')checkGate()">
+    <button class="btn" onclick="checkGate()">Entrar</button>
+    <div class="hint" id="gateErr" style="color:#ffd24d"></div>
+    <button class="link" onclick="history.back()">← Volver</button>
+  </div>
+  <div id="gateForm" style="display:none;width:100%;max-width:360px"></div>
+  <div class="gatefoot">💜 Red VZLA · redvzla.org<br>Contacto: <a href="mailto:redvzlaorg@gmail.com">redvzlaorg@gmail.com</a></div>
+</div>
+
+<header>
+  <div class="brand" style="display:flex;align-items:center;gap:8px"><svg viewBox="0 0 100 100" style="width:30px;height:30px;flex:none" role="img" aria-label="Red VZLA"><defs><clipPath id="hclip3"><path d="M50 88 C 8 56, 2 30, 24 18 C 39 10, 50 24, 50 24 C 50 24, 61 10, 76 18 C 98 30, 92 56, 50 88 Z"/></clipPath></defs><g clip-path="url(#hclip3)"><rect x="0" y="0" width="100" height="37" fill="#FCE300"/><rect x="0" y="37" width="100" height="25" fill="#00247D"/><rect x="0" y="62" width="100" height="38" fill="#CF142B"/></g><g fill="#fff" font-size="8" text-anchor="middle" dominant-baseline="central"><text x="27" y="47.5">★</text><text x="33.6" y="46">★</text><text x="40.1" y="45">★</text><text x="46.7" y="44.4">★</text><text x="53.3" y="44.4">★</text><text x="59.9" y="45">★</text><text x="66.4" y="46">★</text><text x="73" y="47.5">★</text></g></svg><span style="line-height:1.05"><b>Red VZLA</b><small>redvzla.org</small></span></div>
+  <button class="chip" id="userChip" onclick="logout()" style="display:none"></button>
+  <div class="chip"><span class="dot" id="modeDot"></span><span id="modeTxt">…</span></div>
+</header>
+
+<nav id="nav"></nav>
+<main id="main"></main>
+
+<button class="fab" id="fab" onclick="openModal(CURRENT)" aria-label="Agregar">+</button>
+
+<div class="overlay" id="overlay">
+  <div class="modal">
+    <div class="grab"></div>
+    <h3 id="modalTitle">Registro</h3>
+    <div id="modalFields"></div>
+    <div class="modal-actions">
+      <button class="btn gray" onclick="closeModal()">Cancelar</button>
+      <button class="btn" onclick="saveModal()">Guardar</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ================= ESQUEMA ================= */
+const SCHEMA = {
+  donadores:{ label:"Donadores", prefix:"D", table:"donadores", phone:"contacto",
+    fields:[
+      {k:"tipo",l:"Tipo",type:"select",opts:["Persona","Empresa","Delegación internacional","ONG/Iglesia"]},
+      {k:"nombre",l:"Nombre"},{k:"contacto",l:"Contacto/WhatsApp"},
+      {k:"que_dona",l:"Qué dona",type:"select",opts:["Comida preparada","Comida cruda","Insumos","Dinero","Agua","Gas","Logística/Transporte"]},
+      {k:"descripcion",l:"Descripción / Cantidad"},
+      {k:"estado",l:"Estado",type:"select",opts:["Ofrecido","Confirmado","Recibido","Asignado"]},
+      {k:"coord",l:"Coordinador que valida"},{k:"notas",l:"Notas",type:"textarea"}
+    ], card:{title:"nombre", badges:["estado"], meta:["tipo","que_dona","contacto","descripcion"]} },
+
+  inventario:{ label:"Inventario", prefix:"I", table:"inventario",
+    fields:[
+      {k:"tipo",l:"Tipo",type:"select",opts:["Proteína","Carbohidrato","Vegetal","Agua","Gas","Aceite/condimento","Empaque","Otro"]},
+      {k:"descripcion",l:"Descripción"},{k:"cantidad",l:"Cantidad",type:"number"},
+      {k:"unidad",l:"Unidad",type:"select",opts:["kg","unidad","litro","bulto","caja"]},
+      {k:"origen",l:"Origen (donador)",type:"ref",from:"donadores"},
+      {k:"ubicacion",l:"Almacén / Ubicación"},
+      {k:"estado",l:"Estado",type:"select",opts:["Disponible","Reservado","Asignado","Entregado a centro","Agotado"]},
+      {k:"centro_id",l:"Asignado a cocina",type:"ref",from:"centros"}
+    ], card:{title:"descripcion", badges:["estado"], meta:["tipo","cantidad","unidad","centro_id"]} },
+
+  centros:{ label:"Centros", prefix:"CP", table:"centros", phone:"telefono",
+    fields:[
+      {k:"nombre",l:"Nombre del centro"},{k:"responsable",l:"Responsable"},{k:"telefono",l:"Teléfono/WhatsApp"},
+      {k:"zona",l:"Zona"},{k:"capacidad",l:"Capacidad diaria (raciones)",type:"number"},{k:"dias",l:"Días de cocina",type:"days"},
+      {k:"estado",l:"Estado",type:"select",opts:["Activo","En descanso","Pausado","No disponible"]},
+      {k:"verificado",l:"Verificado",type:"select",opts:["No","Sí","En revisión"]},
+      {k:"necesita",l:"Insumos que necesita"},{k:"notas",l:"Notas",type:"textarea"}
+    ], card:{title:"nombre", badges:["estado","verificado"], meta:["responsable","telefono","capacidad","dias","zona"]} },
+
+  puntos:{ label:"Puntos", prefix:"P", table:"puntos", phone:"telefono", map:"mapa",
+    fields:[
+      {k:"nombre",l:"Nombre del punto"},
+      {k:"tipo",l:"Tipo",type:"select",opts:["Centro de acopio","Centro de rescate","Delegación","Comunidad","Familia","Hospital/Salud"]},
+      {k:"responsable",l:"Responsable"},{k:"telefono",l:"Teléfono/WhatsApp"},{k:"zona",l:"Zona / Dirección"},
+      {k:"mapa",l:"Ubicación (link mapa)"},{k:"personas",l:"Nº de personas",type:"number"},
+      {k:"frecuencia",l:"Frecuencia",type:"select",opts:["Diaria","2 veces/semana","Semanal","Puntual/una vez"]},
+      {k:"verificado",l:"Verificado",type:"select",opts:["No","Sí","En revisión"]},
+      {k:"estado",l:"Estado",type:"select",opts:["Activo","Pendiente verificación","Cubierto hoy","Inactivo"]},
+      {k:"notas",l:"Notas",type:"textarea"}
+    ], card:{title:"nombre", badges:["verificado","estado"], meta:["tipo","responsable","telefono","personas","zona"]} },
+
+  asignaciones:{ label:"Asignaciones", prefix:"A", table:"asignaciones",
+    fields:[
+      {k:"fecha",l:"Fecha",type:"date"},
+      {k:"punto_id",l:"Punto a atender",type:"ref",from:"puntos",onlyVerified:true},
+      {k:"centro_id",l:"Cocina que atiende",type:"ref",from:"centros",onlyActive:true},
+      {k:"raciones",l:"Raciones",type:"number"},
+      {k:"estado",l:"Estado",type:"select",opts:["Disponible","Tomado","En preparación","En ruta","Entregado","Cancelado"]},
+      {k:"responsable",l:"Responsable de entrega"},
+      {k:"distribuidor",l:"Distribuidor / transporte"},
+      {k:"confirmado",l:"Confirmado por el punto",type:"select",opts:["No","Sí"]}
+    ], card:{title:"punto_nombre", badges:["estado","confirmado"], meta:["fecha","centro_id","raciones","responsable","distribuidor"]} },
+
+  entregas:{ label:"Entregas", prefix:"E", table:"entregas",
+    fields:[
+      {k:"asignacion_id",l:"Asignación",type:"ref",from:"asignaciones"},{k:"fecha",l:"Fecha/Hora"},
+      {k:"punto_id",l:"Punto",type:"ref",from:"puntos"},
+      {k:"raciones",l:"Raciones entregadas",type:"number"},{k:"recibido_por",l:"Recibido por"},
+      {k:"confirmacion",l:"Confirmación (foto/WhatsApp)"},
+      {k:"duplicado",l:"¿Duplicado?",type:"select",opts:["No","Sí - revisar"]},{k:"registrado_por",l:"Registrado por"}
+    ], card:{title:"recibido_por", badges:["duplicado"], meta:["fecha","punto_id","raciones","confirmacion"]} },
+
+  usuarios:{ label:"Usuarios", prefix:"U", table:"usuarios", phone:"telefono",
+    fields:[
+      {k:"nombre",l:"Nombre"},
+      {k:"rol",l:"Rol",type:"select",opts:["Super admin","Coordinador general","Coordinador de zona","Logística","Solo lectura"]},
+      {k:"pin",l:"PIN de acceso"},{k:"zona",l:"Zona"},{k:"telefono",l:"Teléfono/WhatsApp"},
+      {k:"estado",l:"Estado",type:"select",opts:["Activo","Inactivo"]}
+    ], card:{title:"nombre", badges:["rol","estado"], meta:["pin","zona","telefono"]} },
+
+  solicitudes:{ label:"Solicitud", prefix:"S", table:"solicitudes", phone:"contacto", map:"mapa",
+    fields:[
+      {k:"tipo",l:"Tipo",type:"select",opts:["Donación","Ayuda"]},
+      {k:"nombre",l:"Nombre"},{k:"contacto",l:"Contacto/WhatsApp"},{k:"categoria",l:"Categoría"},
+      {k:"descripcion",l:"Detalle"},{k:"personas",l:"Personas",type:"number"},{k:"zona",l:"Zona"},
+      {k:"mapa",l:"Ubicación (link)"},{k:"mensaje",l:"Mensaje",type:"textarea"},
+      {k:"estado",l:"Estado",type:"select",opts:["Nueva","Leída","Respondida","Contactada","Cerrada"]},
+      {k:"notas_admin",l:"Notas internas",type:"textarea"}
+    ], card:{title:"nombre", badges:["tipo","estado"], meta:["categoria","contacto","zona","descripcion"]} }
+};
+const ORDER=["inicio","bandeja","donadores","inventario","centros","puntos","asignaciones","turnos","entregas"];
+const LABELS={inicio:"🏠 Inicio", bandeja:"📥 Bandeja", donadores:"💜 Donadores", inventario:"📦 Inventario", centros:"🍲 Centros", puntos:"📍 Puntos", asignaciones:"🗂️ Asignar", turnos:"🔄 Turnos", entregas:"✅ Entregas", usuarios:"👤 Usuarios"};
+
+/* ================= ROLES ================= */
+const PERMS={
+  "Super admin":{edit:1,del:1,verify:1,users:1},
+  "Coordinador general":{edit:1,del:1,verify:1},
+  "Coordinador de zona":{edit:1,verify:1},
+  "Logística":{edit:1,verify:1},
+  "Solo lectura":{}
+};
+let CURRENT_USER=null;
+function can(p){ const r=CURRENT_USER&&CURRENT_USER.rol; return !!(PERMS[r]&&PERMS[r][p]); }
+function canEdit(e){ return e==="usuarios" ? can("users") : can("edit"); }
+function canDel(e){ return e==="usuarios" ? can("users") : can("del"); }
+
+/* ================= DATOS ================= */
+let sb=null, ONLINE=false;
+function initClient(){
+  const S=(typeof window!=="undefined")&&window.supabase;
+  if(CONFIG.SUPABASE_URL && CONFIG.SUPABASE_ANON_KEY && S){
+    try{ sb=S.createClient(CONFIG.SUPABASE_URL,CONFIG.SUPABASE_ANON_KEY); ONLINE=true; }catch(e){ ONLINE=false; }
+  }
+}
+const LS_KEY="reddonaciones_demo";
+function lsLoad(){ try{return JSON.parse(localStorage.getItem(LS_KEY))||{}}catch(e){return{}} }
+function lsSave(d){ localStorage.setItem(LS_KEY,JSON.stringify(d)); }
+function newCode(p){ return p+"-"+Date.now().toString().slice(-6); }
+const Store={
+  async list(e){ const t=SCHEMA[e].table;
+    if(ONLINE){ const {data,error}=await sb.from(t).select("*").order("created_at",{ascending:false}); if(error){console.error(error);return[]} return data||[]; }
+    const db=lsLoad(); return (db[e]||[]).slice().reverse(); },
+  async insert(e,row){ row.codigo=row.codigo||newCode(SCHEMA[e].prefix);
+    if(ONLINE){ const {error}=await sb.from(SCHEMA[e].table).insert(row); if(error)alert("Error: "+error.message); }
+    else{ const db=lsLoad(); db[e]=db[e]||[]; row.id="loc-"+Date.now()+Math.random().toString(16).slice(2,6); db[e].push(row); lsSave(db); } },
+  async update(e,id,patch){
+    if(ONLINE){ const {error}=await sb.from(SCHEMA[e].table).update(patch).eq("id",id); if(error)alert("Error: "+error.message); }
+    else{ const db=lsLoad(); const a=db[e]||[]; const i=a.findIndex(r=>r.id===id); if(i>=0){Object.assign(a[i],patch);lsSave(db);} } },
+  async remove(e,id){
+    if(ONLINE){ const {error}=await sb.from(SCHEMA[e].table).delete().eq("id",id); if(error)alert("Error: "+error.message); }
+    else{ const db=lsLoad(); db[e]=(db[e]||[]).filter(r=>r.id!==id); lsSave(db); } }
+};
+async function ensureAdmin(){
+  const us=await Store.list("usuarios");
+  if(!us.some(u=>u.rol==="Super admin")) await Store.insert("usuarios",{nombre:CONFIG.SUPER_ADMIN.nombre,rol:"Super admin",pin:CONFIG.SUPER_ADMIN.pin,estado:"Activo"});
+}
+
+/* seed demo */
+function seedDemo(){
+  const db=lsLoad(); if(db.__seeded) return;
+  const mk=(e,rows)=>{ db[e]=rows.map((r,i)=>({id:"seed-"+e+i,codigo:SCHEMA[e].prefix+"-00"+(i+1),...r})); };
+  mk("donadores",[
+    {tipo:"Persona",nombre:"José M.",contacto:"0414-333333",que_dona:"Comida preparada",descripcion:"200 raciones arroz con pollo",estado:"Confirmado",coord:"C-002"},
+    {tipo:"Empresa",nombre:"Panadería La Espiga",contacto:"0212-444444",que_dona:"Insumos",descripcion:"50kg harina, 30kg azúcar",estado:"Recibido",coord:"C-001"},
+    {tipo:"Delegación internacional",nombre:"Delegación Colombia",contacto:"+57-300-555",que_dona:"Dinero",descripcion:"USD 500 gas y transporte",estado:"Ofrecido",coord:"C-001"}
+  ]);
+  mk("inventario",[
+    {tipo:"Proteína",descripcion:"Pollo",cantidad:40,unidad:"kg",origen:"D-002",ubicacion:"Depósito Centro",estado:"Disponible"},
+    {tipo:"Carbohidrato",descripcion:"Arroz",cantidad:100,unidad:"kg",origen:"D-002",ubicacion:"Depósito Centro",estado:"Asignado",centro_id:"CP-001"}
+  ]);
+  mk("centros",[
+    {nombre:"Cocina Parroquia Centro",responsable:"Sra. Carmen",telefono:"0414-666666",zona:"Centro",capacidad:300,dias:"Lun-Mié-Vie",estado:"Activo",verificado:"Sí",necesita:"Arroz, proteína, gas"},
+    {nombre:"Cocina Comunal Este",responsable:"Pedro G.",telefono:"0412-777777",zona:"Este",capacidad:150,dias:"Mar-Jue-Sáb",estado:"Activo",verificado:"Sí",necesita:"Agua, vegetales"},
+    {nombre:"Cocina Familia López",responsable:"Familia López",telefono:"0416-888888",zona:"Oeste",capacidad:100,dias:"Fin de semana",estado:"En descanso",verificado:"Sí"}
+  ]);
+  mk("puntos",[
+    {nombre:"Centro de acopio San José",tipo:"Centro de acopio",responsable:"Diácono Ramón",telefono:"0414-999999",zona:"Av. Principal, Centro",personas:120,frecuencia:"Diaria",verificado:"Sí",estado:"Activo"},
+    {nombre:"Refugio Escuela Bolívar",tipo:"Centro de rescate",responsable:"Prof. Elena",telefono:"0412-101010",zona:"Calle 5, Este",personas:250,frecuencia:"Diaria",verificado:"Sí",estado:"Activo",notas:"Muchos niños"},
+    {nombre:"Comunidad Los Pinos",tipo:"Comunidad",responsable:"Vecino Jesús",telefono:"0416-121212",zona:"Sector Los Pinos",personas:80,frecuencia:"2 veces/semana",verificado:"No",estado:"Pendiente verificación",notas:"Verificar que sea real"}
+  ]);
+  const today=new Date().toISOString().slice(0,10);
+  mk("asignaciones",[
+    {fecha:today,punto_id:"P-001",punto_nombre:"Centro de acopio San José",centro_id:"CP-001",raciones:120,estado:"Entregado",responsable:"Sra. Carmen",confirmado:"Sí"},
+    {fecha:today,punto_id:"P-002",punto_nombre:"Refugio Escuela Bolívar",centro_id:"CP-002",raciones:250,estado:"En ruta",responsable:"Pedro G.",confirmado:"No"},
+    {fecha:today,punto_id:"P-003",punto_nombre:"Comunidad Los Pinos",centro_id:"",raciones:80,estado:"Disponible",responsable:"",confirmado:"No"}
+  ]);
+  mk("entregas",[
+    {asignacion_id:"A-001",fecha:today+" 12:30",punto_id:"P-001",raciones:120,recibido_por:"Diácono Ramón",confirmacion:"Sí - foto en grupo",duplicado:"No",registrado_por:"C-002"}
+  ]);
+  db.__seeded=true; lsSave(db);
+}
+
+/* ================= UTILIDADES ================= */
+function badge(val){
+  if(val===undefined||val===null||val==="") return "";
+  const v=(""+val).toLowerCase(); let c="b-gray";
+  if(v==="super admin") c="b-admin";
+  else if(["recibido","entregado","activo","sí","disponible","confirmado","respondida","contactada"].includes(v)) c="b-ok";
+  else if(["ofrecido","tomado","en preparación","en ruta","reservado","asignado","en revisión","cubierto hoy","en descanso","coordinador general","coordinador de zona","logística","leída","leida","donación","donacion"].includes(v)) c="b-blue";
+  else if(["pendiente verificación","no","pausado","sí - revisar","nueva","ayuda"].includes(v)) c="b-warn";
+  else if(["cancelado","agotado","no disponible","inactivo"].includes(v)) c="b-danger";
+  let pre=(v==="sí"||v==="no"||v==="en revisión")?"✔ ":"";
+  return '<span class="badge '+c+'">'+pre+val+'</span>';
+}
+function esc(s){ return (""+s).replace(/</g,"&lt;").replace(/"/g,"&quot;"); }
+const HEART_VE=`<svg viewBox="0 0 100 100" style="width:1.25em;height:1.25em;vertical-align:-0.22em" role="img" aria-label="corazon tricolor de Venezuela"><defs><clipPath id="hclip"><path d="M50 88 C 8 56, 2 30, 24 18 C 39 10, 50 24, 50 24 C 50 24, 61 10, 76 18 C 98 30, 92 56, 50 88 Z"/></clipPath></defs><g clip-path="url(#hclip)"><rect x="0" y="0" width="100" height="37" fill="#FCE300"/><rect x="0" y="37" width="100" height="25" fill="#00247D"/><rect x="0" y="62" width="100" height="38" fill="#CF142B"/></g><g fill="#fff" font-size="7" text-anchor="middle" dominant-baseline="central"><text x="27" y="47.5">★</text><text x="33.6" y="46">★</text><text x="40.1" y="45">★</text><text x="46.7" y="44.4">★</text><text x="53.3" y="44.4">★</text><text x="59.9" y="45">★</text><text x="66.4" y="46">★</text><text x="73" y="47.5">★</text></g><path d="M50 88 C 8 56, 2 30, 24 18 C 39 10, 50 24, 50 24 C 50 24, 61 10, 76 18 C 98 30, 92 56, 50 88 Z" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="2"/></svg>`;
+let _hcid=0;
+function heartSVG(px){ const id="hc"+(++_hcid); const stars = px>=28 ? `<g fill="#fff" font-size="8" text-anchor="middle" dominant-baseline="central"><text x="27" y="47.5">★</text><text x="33.6" y="46">★</text><text x="40.1" y="45">★</text><text x="46.7" y="44.4">★</text><text x="53.3" y="44.4">★</text><text x="59.9" y="45">★</text><text x="66.4" y="46">★</text><text x="73" y="47.5">★</text></g>` : "";
+  return `<svg viewBox="0 0 100 100" style="width:${px}px;height:${px}px;vertical-align:middle;flex:none" role="img" aria-label="Red VZLA"><defs><clipPath id="${id}"><path d="M50 88 C 8 56, 2 30, 24 18 C 39 10, 50 24, 50 24 C 50 24, 61 10, 76 18 C 98 30, 92 56, 50 88 Z"/></clipPath></defs><g clip-path="url(#${id})"><rect x="0" y="0" width="100" height="37" fill="#FCE300"/><rect x="0" y="37" width="100" height="25" fill="#00247D"/><rect x="0" y="62" width="100" height="38" fill="#CF142B"/></g>${stars}</svg>`; }
+function logoRow(){ return `<div style="display:flex;align-items:center;gap:8px;margin-bottom:12px">${heartSVG(30)}<b style="color:var(--acc-d);font-size:16px">Red VZLA</b></div>`; }
+const DIAS=["Lun","Mar","Mié","Jue","Vie","Sáb","Dom"];
+function noAcc(s){ return (""+s).normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase(); }
+function parseDays(str){ if(!str) return []; const s=noAcc(str); let out=[]; DIAS.forEach(d=>{ if(s.includes(noAcc(d))) out.push(d); }); if(s.includes("fin de semana")){ if(!out.includes("Sáb"))out.push("Sáb"); if(!out.includes("Dom"))out.push("Dom"); } return out; }
+function toggleDay(btn){ btn.classList.toggle("on"); const wrap=btn.parentNode; const hidden=wrap.parentNode.querySelector("input[type=hidden]"); hidden.value=[...wrap.querySelectorAll(".dchip.on")].map(b=>b.textContent).join(","); }
+function waHref(phone){ let d=(""+(phone||"")).replace(/\D/g,""); if(!d) return ""; if(d.startsWith("58")){} else if(d.startsWith("0")) d="58"+d.slice(1); else if(d.length===10) d="58"+d; return "https://wa.me/"+d; }
+
+/* ================= NAV ================= */
+let CURRENT="inicio", SEARCH="", FILTER=null;
+function navItems(){ const it=[...ORDER]; if(can("users")) it.push("usuarios"); return it; }
+function renderNav(){
+  document.getElementById("nav").innerHTML=navItems().map(k=>
+    `<button class="${k===CURRENT?'active':''}" onclick="go('${k}')">${LABELS[k]}</button>`).join("");
+  const isEntity=!!SCHEMA[CURRENT];
+  document.getElementById("fab").style.display=(isEntity&&canEdit(CURRENT))?"flex":"none";
+}
+async function go(k,filter){ CURRENT=k; SEARCH=""; FILTER=filter||null; renderNav(); if(typeof window!=="undefined"&&window.scrollTo)window.scrollTo(0,0); await render();
+  if(!SUPPRESS_NAV && CURRENT_USER){ try{ history.pushState({view:k},"","#"+k); }catch(e){} } }
+
+/* ================= RENDER ================= */
+async function render(){
+  const main=document.getElementById("main");
+  if(CURRENT==="inicio"){ return renderInicio(main); }
+  if(CURRENT==="bandeja"){ return renderBandeja(main); }
+  if(CURRENT==="turnos"){ return renderTurnos(main); }
+  if(CURRENT==="usuarios" && !can("users")){ CURRENT="inicio"; return renderInicio(main); }
+  const s=SCHEMA[CURRENT];
+  let rows=await Store.list(CURRENT);
+  if(FILTER){ rows=rows.filter(r=> FILTER.op==="ne" ? r[FILTER.k]!==FILTER.v : r[FILTER.k]===FILTER.v); }
+  if(SEARCH){ const q=SEARCH.toLowerCase(); rows=rows.filter(r=>Object.values(r).some(v=>(""+v).toLowerCase().includes(q))); }
+  let note="";
+  if(CURRENT==="asignaciones") note=`<div class="note">🗂️ Las cocinas toman los puntos <b>Disponibles</b>. Lo que quede sin cocina es lo <b>pendiente</b>. Al llegar a <b>Entregado</b> se registra la entrega sola.</div>`;
+  if(CURRENT==="puntos") note=`<div class="note">📍 Un punto entra al reparto solo cuando lo marcas <b>✔ Verificar</b>. Así se filtran los falsos.</div>`;
+  if(CURRENT==="usuarios") note=`<div class="note">👤 Solo el <b>Super admin</b> ve esta sección. Crea usuarios con su <b>rol</b> y <b>PIN</b>.</div>`;
+  const chip=FILTER?`<button class="filterchip" onclick="go('${CURRENT}')">Filtro: ${esc(FILTER.label||FILTER.v)} ✕</button>`:"";
+  main.innerHTML=`
+    <h2 class="section">${LABELS[CURRENT]}</h2>
+    <p class="section-sub">${rows.length} registro(s)</p>
+    ${note}
+    <input class="search" placeholder="🔍 Buscar…" value="${esc(SEARCH)}" oninput="SEARCH=this.value;render()">
+    ${chip}
+    ${rows.length?`<div class="list">${rows.map(r=>recCard(s,r)).join("")}</div>`
+      :`<div class="empty">Sin registros.<br>${canEdit(CURRENT)?'Toca <b>+</b> para agregar.':'No tienes permiso para agregar.'}</div>`}
+    ${footer()}`;
+}
+function metaLine(s,r,k){ const f=s.fields.find(f=>f.k===k); const lbl=f?f.l:k; let v=r[k];
+  if(v===undefined||v===null||v==="") return ""; return `<div><span>${lbl}:</span> ${esc(v)}</div>`; }
+function recCard(s,r){
+  const c=s.card, title=esc(r[c.title]||"(sin nombre)");
+  const badges=c.badges.map(k=>badge(r[k])).join(" ");
+  const meta=c.meta.map(k=>metaLine(s,r,k)).filter(Boolean).join("");
+  let acts="";
+  const ph=s.phone&&r[s.phone];
+  if(ph) acts+=`<a class="btn sm wa" href="${waHref(ph)}" target="_blank" rel="noopener">🟢 WhatsApp</a>`;
+  if(s.map&&r[s.map]) acts+=`<a class="btn sm map" href="${esc(r[s.map])}" target="_blank" rel="noopener">📍 Mapa</a>`;
+  if((CURRENT==="puntos"||CURRENT==="centros") && r.verificado!=="Sí" && can("verify"))
+    acts+=`<button class="btn sm" onclick="quickVerify('${CURRENT}','${r.id}')">✔ Verificar</button>`;
+  if(CURRENT==="asignaciones" && can("edit")) acts+=advanceBtn(r);
+  if(canEdit(CURRENT)) acts+=`<button class="btn sm gray" onclick="openModal('${CURRENT}','${r.id}')">✏️ Editar</button>`;
+  if(canDel(CURRENT)) acts+=`<button class="btn sm gray" onclick="delRow('${CURRENT}','${r.id}')">🗑</button>`;
+  return `<div class="rec"><div class="rec-top">
+      <div><div class="rec-title">${title}</div><div class="rec-code">${esc(r.codigo||"")}</div></div>
+      <div class="rec-badges">${badges}</div></div>
+    <div class="meta">${meta}</div>
+    ${acts?`<div class="rec-actions">${acts}</div>`:""}</div>`;
+}
+const FLOW=["Disponible","Tomado","En preparación","En ruta","Entregado"];
+function advanceBtn(r){ const i=FLOW.indexOf(r.estado); if(i<0||i>=FLOW.length-1) return ""; return `<button class="btn sm" onclick="advance('${r.id}','${FLOW[i+1]}')">→ ${FLOW[i+1]}</button>`; }
+async function advance(id,next){
+  await Store.update("asignaciones",id,{estado:next});
+  if(next==="Entregado") await autoEntrega(id);
+  render();
+}
+async function autoEntrega(asigId){
+  const asg=(await Store.list("asignaciones")).find(a=>a.id===asigId); if(!asg) return;
+  const ya=(await Store.list("entregas")).some(e=>e.asignacion_id===asg.codigo);
+  if(ya) return;
+  await Store.insert("entregas",{ asignacion_id:asg.codigo, fecha:new Date().toISOString().slice(0,16).replace("T"," "),
+    punto_id:asg.punto_id, raciones:asg.raciones, recibido_por:asg.responsable||"", confirmacion:"",
+    duplicado:"No", registrado_por:(CURRENT_USER&&CURRENT_USER.nombre)||"" });
+}
+async function quickVerify(e,id){ await Store.update(e,id,{verificado:"Sí"}); render(); }
+async function delRow(e,id){
+  if(e==="usuarios" && CURRENT_USER && id===CURRENT_USER.id){ alert("No puedes eliminar tu propio usuario."); return; }
+  if(confirm("¿Eliminar este registro?")){ await Store.remove(e,id); render(); }
+}
+function footer(){ return `<div class="footer">💜 <b>${esc(CONFIG.SITE.nombre)}</b> · ${esc(CONFIG.SITE.dominio)}<br>${esc(CONFIG.SITE.lema)}<br>Contacto: <a href="mailto:${esc(CONFIG.SITE.contacto)}">${esc(CONFIG.SITE.contacto)}</a></div>`; }
+
+/* ================= INICIO (home) ================= */
+async function renderInicio(main){
+  const [don,inv,cen,pun,asg,sol]=await Promise.all([
+    Store.list("donadores"),Store.list("inventario"),Store.list("centros"),Store.list("puntos"),Store.list("asignaciones"),Store.list("solicitudes")]);
+  const cnt=(a,f)=>a.filter(f).length;
+  const solNuevas=cnt(sol,x=>x.estado==="Nueva");
+  const rac=asg.filter(a=>a.estado==="Entregado").reduce((s,a)=>s+(+a.raciones||0),0);
+  const nombre=(CURRENT_USER&&CURRENT_USER.nombre)||"";
+  const quick = can("edit") ? `<div class="quickgrid">
+      <button class="quick" onclick="openModal('donadores')"><span class="ico">💜</span>Registrar donación</button>
+      <button class="quick" onclick="openModal('puntos')"><span class="ico">📍</span>Registrar punto</button>
+      <button class="quick" onclick="openModal('asignaciones')"><span class="ico">🗂️</span>Asignar cocina</button>
+      <button class="quick" onclick="go('turnos')"><span class="ico">🔄</span>Ver turnos</button>
+    </div>` : "";
+  const K=[
+    {l:"Formularios recibidos", n:sol.length, e:"bandeja"},
+    {l:"Solicitudes nuevas", n:solNuevas, e:"bandeja", alert:1},
+    {l:"Piden ayuda", n:cnt(sol,x=>x.tipo==="Ayuda"), e:"bandeja"},
+    {l:"Quieren donar", n:cnt(sol,x=>x.tipo==="Donación"), e:"bandeja"},
+    {l:"Donadores", n:don.length, e:"donadores"},
+    {l:"Donaciones recibidas", n:cnt(don,d=>d.estado==="Recibido"), e:"donadores", f:{k:"estado",v:"Recibido"}},
+    {l:"Insumos disponibles", n:cnt(inv,i=>i.estado==="Disponible"), e:"inventario", f:{k:"estado",v:"Disponible"}},
+    {l:"Cocinas activas", n:cnt(cen,c=>c.estado==="Activo"), e:"centros", f:{k:"estado",v:"Activo"}},
+    {l:"Cocinas en descanso", n:cnt(cen,c=>c.estado==="En descanso"), e:"centros", f:{k:"estado",v:"En descanso"}},
+    {l:"Puntos verificados", n:cnt(pun,p=>p.verificado==="Sí"), e:"puntos", f:{k:"verificado",v:"Sí"}},
+    {l:"Puntos por verificar", n:cnt(pun,p=>p.verificado!=="Sí"), e:"puntos", f:{k:"verificado",v:"Sí",op:"ne",label:"por verificar"}, alert:1},
+    {l:"Sin cocina hoy", n:cnt(asg,a=>a.estado==="Disponible"), e:"asignaciones", f:{k:"estado",v:"Disponible"}, alert:1},
+    {l:"Entregas hechas", n:cnt(asg,a=>a.estado==="Entregado"), e:"asignaciones", f:{k:"estado",v:"Entregado"}},
+    {l:"Raciones entregadas", n:rac, e:"asignaciones", f:{k:"estado",v:"Entregado",label:"entregadas"}}
+  ];
+  const kpiHtml=K.map(k=>{ const fj=k.f?JSON.stringify(k.f):"null";
+    return `<div class="kpi ${k.alert&&k.n>0?'alert':''}" onclick='go(${JSON.stringify(k.e)},${fj})'><div class="n">${k.n}</div><div class="l">${k.l}</div><div class="go">Ver ›</div></div>`; }).join("");
+  const pend=asg.filter(a=>a.estado==="Disponible");
+  main.innerHTML=`
+    <div class="hero"><h2>${HEART_VE} ${esc(CONFIG.SITE.nombre)}</h2><p>${esc(CONFIG.SITE.lema)} · ${esc(CONFIG.SITE.dominio)}</p>
+      ${nombre?`<p>Hola, <b>${esc(nombre.split(' ')[0])}</b> · ${esc((CURRENT_USER&&CURRENT_USER.rol)||"")}</p>`:""}</div>
+    <div class="tworow">
+      <button class="bigbtn donar" onclick="openPublic('donar')">💛 ¿Quieres donar?</button>
+      <button class="bigbtn ayuda" onclick="openPublic('ayuda')">🆘 ¿Necesitas ayuda?</button>
+    </div>
+    ${quick}
+    <h2 class="section" style="font-size:17px">Estado general</h2>
+    <p class="section-sub">Toca una tarjeta para ver el detalle.</p>
+    <div class="cards">${kpiHtml}</div>
+    <h2 class="section" style="font-size:17px">🔴 Puntos sin asignar</h2>
+    ${pend.length?`<div class="list">${pend.map(a=>`<div class="rec">
+        <div class="rec-top"><div><div class="rec-title">${esc(a.punto_nombre||'')}</div><div class="rec-code">${esc(a.codigo||'')} · ${a.raciones||'?'} raciones</div></div></div>
+        <div class="rec-actions"><button class="btn sm wide" onclick='go("asignaciones",{"k":"estado","v":"Disponible"})'>Ir a asignar cocina</button></div></div>`).join("")}</div>`
+      :`<div class="empty">✅ Todos los puntos del día tienen cocina.</div>`}
+    <div style="margin-top:18px"><button class="btn gray wide" onclick="exportBackup()">⬇️ Descargar respaldo (JSON)</button></div>
+    ${footer()}`;
+}
+
+/* ================= TURNOS / ROTACIÓN ================= */
+async function renderTurnos(main){
+  const cen=await Store.list("centros");
+  const usable=cen.filter(c=>c.estado!=="No disponible"&&c.estado!=="Inactivo");
+  const activos=cen.filter(c=>c.estado==="Activo");
+  const descanso=cen.filter(c=>c.estado==="En descanso");
+  const capTot=activos.reduce((s,c)=>s+(+c.capacidad||0),0);
+  // planificador por día
+  const dayCard=d=>{
+    const ks=usable.filter(c=>c.estado!=="En descanso" && parseDays(c.dias).includes(d));
+    const cap=ks.reduce((s,c)=>s+(+c.capacidad||0),0);
+    return `<div class="rec"><div class="rec-top">
+      <div class="rec-title">${d}</div>
+      <div class="rec-badges">${ks.length?`<span class="badge b-ok">${ks.length} cocina(s)</span>`:'<span class="badge b-danger">⚠ Sin cobertura</span>'}</div></div>
+      <div class="meta"><div><span>Cocinan:</span> ${ks.length?ks.map(c=>esc(c.nombre)).join(', '):'—'}</div><div><span>Capacidad:</span> ${cap} raciones</div></div></div>`;
+  };
+  // balance: cocina más y menos cargada por raciones
+  const conCap=activos.filter(c=>+c.capacidad>0).sort((a,b)=>(+b.capacidad)-(+a.capacidad));
+  const balance = conCap.length>=2 ? `<div class="note">⚖️ Más cargada: <b>${esc(conCap[0].nombre)}</b> (${conCap[0].capacidad}/día) · Con más margen: <b>${esc(conCap[conCap.length-1].nombre)}</b> (${conCap[conCap.length-1].capacidad}/día). Reparte puntos para equilibrar.</div>` : "";
+  const sinDias = usable.filter(c=>parseDays(c.dias).length===0);
+  const card=c=>`<div class="rec"><div class="rec-top">
+      <div><div class="rec-title">${esc(c.nombre||'')}</div><div class="rec-code">${esc(c.codigo||'')} · ${esc(c.responsable||'')}</div></div>
+      <div class="rec-badges">${badge(c.estado)}</div></div>
+      <div class="meta"><div><span>Días:</span> ${parseDays(c.dias).join(', ')||'sin asignar'}</div><div><span>Capacidad:</span> ${esc(c.capacidad||'—')} raciones/día</div></div>
+      <div class="rec-actions">
+        ${c.telefono?`<a class="btn sm wa" href="${waHref(c.telefono)}" target="_blank" rel="noopener">🟢 WhatsApp</a>`:""}
+        ${can("edit")?`<button class="btn sm gray" onclick="openModal('centros','${c.id}')">📅 Días</button>`:""}
+        ${can("edit")?`<button class="btn sm gray" onclick="toggleDescanso('${c.id}','${c.estado}')">${c.estado==="En descanso"?"▶️ Activar":"⏸️ Descansar"}</button>`:""}
+      </div></div>`;
+  main.innerHTML=`
+    <h2 class="section">🔄 Turnos y rotación</h2>
+    <p class="section-sub">Días asignados por cocina para equilibrar el trabajo. Los días en rojo no tienen quién cocine.</p>
+    <div class="note">💡 Asigna a cada cocina sus días (botón <b>📅 Días</b> o en Centros → Editar). Así rotan, descansan, y ves la cobertura de toda la semana.</div>
+    ${balance}
+    ${sinDias.length?`<div class="note" style="background:#fbf3dd;color:#8a6d1a;border-color:#e9d9a6">📅 ${sinDias.length} cocina(s) sin días asignados: ${sinDias.map(c=>esc(c.nombre)).join(', ')}.</div>`:""}
+    <h2 class="section" style="font-size:16px">📅 Cobertura de la semana</h2>
+    <div class="list">${DIAS.map(dayCard).join("")}</div>
+    <div class="cards" style="margin-top:16px">
+      <div class="kpi"><div class="n">${activos.length}</div><div class="l">Cocinas activas</div></div>
+      <div class="kpi"><div class="n">${descanso.length}</div><div class="l">En descanso</div></div>
+      <div class="kpi" style="grid-column:1/-1"><div class="n">${capTot}</div><div class="l">Capacidad total activa (raciones/día)</div></div>
+    </div>
+    <h2 class="section" style="font-size:16px">🍲 Cocinando ahora</h2>
+    ${activos.length?`<div class="list">${activos.map(card).join("")}</div>`:`<div class="empty">No hay cocinas activas.</div>`}
+    <h2 class="section" style="font-size:16px;margin-top:18px">😴 Descansando</h2>
+    ${descanso.length?`<div class="list">${descanso.map(card).join("")}</div>`:`<div class="empty">Nadie en descanso ahora mismo.</div>`}
+    ${footer()}`;
+}
+async function toggleDescanso(id,estado){ await Store.update("centros",id,{estado: estado==="En descanso"?"Activo":"En descanso"}); render(); }
+
+/* ================= EXPORT ================= */
+async function exportBackup(){
+  const out={ _sitio:CONFIG.SITE.dominio, _fecha:new Date().toISOString() };
+  for(const e of Object.keys(SCHEMA)) out[e]=await Store.list(e);
+  const blob=new Blob([JSON.stringify(out,null,2)],{type:"application/json"});
+  const a=document.createElement("a"); a.href=URL.createObjectURL(blob);
+  a.download="redvzla_respaldo_"+new Date().toISOString().slice(0,10)+".json"; a.click();
+}
+
+/* ================= PORTAL PÚBLICO ================= */
+const PUBFORMS={
+  donar:{ titulo:"💛 Quiero donar", tipo:"Donación", intro:"Cuéntanos qué puedes aportar. Un coordinador te contactará.", fields:[
+    {k:"nombre",l:"Tu nombre"},
+    {k:"contacto",l:"WhatsApp / Teléfono"},
+    {k:"categoria",l:"¿Qué quieres donar?",type:"select",opts:["Comida preparada","Comida cruda","Insumos","Dinero","Agua","Gas","Transporte/Logística","Otro"]},
+    {k:"descripcion",l:"Detalle / cantidad"},
+    {k:"zona",l:"Zona / ciudad"},
+    {k:"mensaje",l:"Mensaje (opcional)",type:"textarea"}
+  ]},
+  ayuda:{ titulo:"🆘 Necesito ayuda", tipo:"Ayuda", intro:"Dinos qué necesitas y dónde. Un coordinador revisará tu solicitud.", fields:[
+    {k:"nombre",l:"Nombre del punto o persona"},
+    {k:"contacto",l:"WhatsApp / Teléfono"},
+    {k:"categoria",l:"¿Qué necesitas?",type:"select",opts:["Comida","Agua","Insumos","Refugio","Rescate","Medicinas","Otro"]},
+    {k:"personas",l:"¿Cuántas personas?",type:"number"},
+    {k:"zona",l:"Zona / dirección"},
+    {k:"mapa",l:"Ubicación (link de mapa, opcional)"},
+    {k:"mensaje",l:"Cuéntanos más",type:"textarea"}
+  ]}
+};
+function gateShowOnly(id){ ["gateHome","gateLogin","gateForm"].forEach(x=>{ const el=document.getElementById(x); if(el) el.style.display=(x===id)?(x==="gateForm"?"block":"flex"):"none"; }); }
+function showLogin(){ gateShowOnly("gateLogin"); openLayer(showGateHome); setTimeout(()=>{const g=document.getElementById("gateInput"); if(g)g.focus();},100); }
+function showGateHome(){ gateShowOnly("gateHome"); }
+function openPublic(kind){
+  document.getElementById("gate").style.display="flex";
+  const F=PUBFORMS[kind];
+  document.getElementById("gateForm").innerHTML=`<div class="gatecard">
+    ${logoRow()}
+    <h3>${F.titulo}</h3>
+    <p style="color:var(--muted);font-size:13px;margin:0 0 12px">${F.intro}</p>
+    ${F.fields.map(f=>{
+      if(f.type==="select") return `<div class="field"><label>${f.l}</label><select data-pk="${f.k}"><option value="">—</option>${f.opts.map(o=>`<option>${o}</option>`).join("")}</select></div>`;
+      if(f.type==="textarea") return `<div class="field"><label>${f.l}</label><textarea data-pk="${f.k}"></textarea></div>`;
+      const t=f.type==="number"?"number":"text"; const im=f.type==="number"?' inputmode="numeric"':(f.k==="contacto"?' inputmode="tel"':'');
+      return `<div class="field"><label>${f.l}</label><input type="${t}"${im} data-pk="${f.k}"></div>`;
+    }).join("")}
+    <div class="modal-actions">
+      <button class="btn gray" onclick="closePublic()">Volver</button>
+      <button class="btn" onclick="submitPublic('${kind}')">Enviar</button>
+    </div></div>`;
+  gateShowOnly("gateForm");
+  openLayer(closePublicLayer);
+}
+function closePublicLayer(){ if(CURRENT_USER){ document.getElementById("gate").style.display="none"; } else showGateHome(); }
+function closePublic(){ history.back(); }
+async function submitPublic(kind){
+  const F=PUBFORMS[kind], row={ tipo:F.tipo, estado:"Nueva" };
+  document.querySelectorAll("#gateForm [data-pk]").forEach(el=>row[el.dataset.pk]=el.value);
+  if(!row.nombre || !row.contacto){ alert("Por favor pon tu nombre y un contacto."); return; }
+  await Store.insert("solicitudes",row);
+  notify(row);
+  document.getElementById("gateForm").innerHTML=`<div class="gatecard" style="text-align:center">
+    <div style="display:flex;justify-content:center;margin-bottom:6px">${heartSVG(40)}</div>
+    <div style="font-size:40px">✅</div>
+    <h3 style="text-align:center">¡Gracias!</h3>
+    <p style="color:var(--muted)">Tu solicitud fue registrada. Un coordinador de Red VZLA te contactará pronto.</p>
+    <div class="modal-actions"><button class="btn" onclick="closePublic()">Listo</button></div></div>`;
+}
+async function notify(sol){
+  const email=CONFIG.NOTIFY_EMAIL; if(!email) return;
+  try{
+    await fetch("https://formsubmit.co/ajax/"+encodeURIComponent(email),{
+      method:"POST", headers:{"Content-Type":"application/json","Accept":"application/json"},
+      body:JSON.stringify({ _subject:"Nueva solicitud ("+sol.tipo+") · Red VZLA",
+        Tipo:sol.tipo, Nombre:sol.nombre, Contacto:sol.contacto, Categoria:sol.categoria||"",
+        Detalle:sol.descripcion||"", Personas:sol.personas||"", Zona:sol.zona||"", Mensaje:sol.mensaje||"" })
+    });
+  }catch(e){ console.warn("notify no enviado:",e); }
+}
+
+/* ================= BANDEJA (admin) ================= */
+async function renderBandeja(main){
+  let rows=await Store.list("solicitudes");
+  if(SEARCH){ const q=SEARCH.toLowerCase(); rows=rows.filter(r=>Object.values(r).some(v=>(""+v).toLowerCase().includes(q))); }
+  const nuevas=rows.filter(r=>r.estado==="Nueva").length;
+  rows.sort((a,b)=> (a.estado==="Nueva"?0:1)-(b.estado==="Nueva"?0:1) );
+  main.innerHTML=`
+    <h2 class="section">📥 Bandeja de entrada</h2>
+    <p class="section-sub">${rows.length} solicitud(es) · ${nuevas} nueva(s)</p>
+    <div class="note">Aquí llegan las solicitudes de <b>donar</b> y <b>ayuda</b> del público. Contáctalos por WhatsApp y marca el estado. Copia por correo a ${esc(CONFIG.NOTIFY_EMAIL||"—")}.</div>
+    <input class="search" placeholder="🔍 Buscar…" value="${esc(SEARCH)}" oninput="SEARCH=this.value;render()">
+    ${rows.length?`<div class="list">${rows.map(solCard).join("")}</div>`:`<div class="empty">Sin solicitudes todavía.</div>`}
+    ${footer()}`;
+}
+function solCard(r){
+  const meta=["categoria","contacto","zona","personas","descripcion","mensaje"].map(k=>{
+    if(!r[k]) return ""; const lbl={categoria:"Categoría",contacto:"Contacto",zona:"Zona",personas:"Personas",descripcion:"Detalle",mensaje:"Mensaje"}[k];
+    return `<div><span>${lbl}:</span> ${esc(r[k])}</div>`; }).filter(Boolean).join("");
+  let acts="";
+  if(r.contacto) acts+=`<a class="btn sm wa" href="${waHref(r.contacto)}" target="_blank" rel="noopener">🟢 Contactar</a>`;
+  if(r.mapa) acts+=`<a class="btn sm map" href="${esc(r.mapa)}" target="_blank" rel="noopener">📍 Mapa</a>`;
+  if(can("edit")){
+    if(r.estado==="Nueva") acts+=`<button class="btn sm gray" onclick="setSol('${r.id}','Leída')">✔ Leída</button>`;
+    acts+=`<button class="btn sm gray" onclick="setSol('${r.id}','Contactada')">📞 Contactada</button>`;
+    acts+=`<button class="btn sm gray" onclick="setSol('${r.id}','Respondida')">💬 Respondida</button>`;
+    acts+=`<button class="btn sm gray" onclick="convertSol('${r.id}')">➕ ${r.tipo==="Donación"?"A Donadores":"A Puntos"}</button>`;
+    acts+=`<button class="btn sm gray" onclick="setSol('${r.id}','Cerrada')">🗄 Cerrar</button>`;
+  }
+  if(canDel("solicitudes")) acts+=`<button class="btn sm gray" onclick="delRow('solicitudes','${r.id}')">🗑</button>`;
+  return `<div class="rec"><div class="rec-top">
+      <div><div class="rec-title">${esc(r.nombre||"(sin nombre)")}</div><div class="rec-code">${esc(r.codigo||"")} · ${esc(r.fecha||"")}</div></div>
+      <div class="rec-badges">${badge(r.tipo)} ${badge(r.estado)}</div></div>
+    <div class="meta">${meta}</div>
+    ${acts?`<div class="rec-actions">${acts}</div>`:""}</div>`;
+}
+async function setSol(id,estado){ await Store.update("solicitudes",id,{estado}); render(); }
+async function convertSol(id){
+  const s=(await Store.list("solicitudes")).find(x=>x.id===id); if(!s) return;
+  if(s.tipo==="Donación"){
+    await Store.insert("donadores",{ tipo:"Persona", nombre:s.nombre, contacto:s.contacto, que_dona:s.categoria||"Insumos", descripcion:s.descripcion||s.mensaje||"", estado:"Ofrecido", notas:"Desde bandeja "+(s.codigo||"") });
+    alert("Creado en Donadores.");
+  }else{
+    await Store.insert("puntos",{ nombre:s.nombre, tipo:"Comunidad", responsable:s.nombre, telefono:s.contacto, zona:s.zona||"", mapa:s.mapa||"", personas:s.personas||"", frecuencia:"Puntual/una vez", verificado:"No", estado:"Pendiente verificación", notas:(s.categoria?("Necesita: "+s.categoria+". "):"")+(s.mensaje||"") });
+    alert("Creado en Puntos (pendiente de verificar).");
+  }
+  await Store.update("solicitudes",id,{estado:"Cerrada", notas_admin:"Convertida"});
+  render();
+}
+
+/* ================= MODAL (con refs) ================= */
+let EDIT_ENTITY=null, EDIT_ID=null;
+async function openModal(entity,id){
+  if(!SCHEMA[entity]) return;
+  if(!canEdit(entity)){ alert("No tienes permiso para esta acción."); return; }
+  EDIT_ENTITY=entity; EDIT_ID=id||null;
+  const s=SCHEMA[entity]; let data={};
+  if(id){ const all=await Store.list(entity); data=all.find(r=>r.id===id)||{}; }
+  // cargar fuentes de referencia
+  const refFroms=[...new Set(s.fields.filter(f=>f.type==="ref").map(f=>f.from))];
+  const refData={}; await Promise.all(refFroms.map(async fr=>{ refData[fr]=await Store.list(fr); }));
+  document.getElementById("modalTitle").textContent=(id?"Editar ":"Nuevo ")+s.label.replace(/es$|s$/,'').toLowerCase();
+  document.getElementById("modalFields").innerHTML=s.fields.map(f=>{
+    const val=data[f.k]??"";
+    if(f.type==="ref"){
+      let opts=refData[f.from]||[];
+      if(f.onlyVerified) opts=opts.filter(o=>o.verificado==="Sí");
+      if(f.onlyActive) opts=opts.filter(o=>o.estado==="Activo");
+      const label=o=>`${o.codigo||""} · ${esc(o.nombre||o.punto_nombre||o.descripcion||o.responsable||"")}`;
+      return `<div class="field"><label>${f.l}</label><select data-k="${f.k}"><option value="">—</option>${opts.map(o=>`<option value="${esc(o.codigo)}" ${o.codigo==val?'selected':''}>${label(o)}</option>`).join("")}</select></div>`;
+    }
+    if(f.type==="days"){ const sel=parseDays(val); return `<div class="field"><label>${f.l}</label><div class="daysel">${DIAS.map(d=>`<button type="button" class="dchip ${sel.includes(d)?'on':''}" onclick="toggleDay(this)">${d}</button>`).join("")}</div><input type="hidden" data-k="${f.k}" value="${esc(sel.join(','))}"></div>`; }
+    if(f.type==="select") return `<div class="field"><label>${f.l}</label><select data-k="${f.k}"><option value="">—</option>${f.opts.map(o=>`<option ${o==val?'selected':''}>${o}</option>`).join("")}</select></div>`;
+    if(f.type==="textarea") return `<div class="field"><label>${f.l}</label><textarea data-k="${f.k}">${esc(val)}</textarea></div>`;
+    const t=f.type==="number"?"number":(f.type==="date"?"date":"text");
+    const im=f.type==="number"?' inputmode="numeric"':(f.k==="contacto"||f.k==="telefono"?' inputmode="tel"':'');
+    return `<div class="field"><label>${f.l}</label><input type="${t}"${im} data-k="${f.k}" value="${esc(val)}"></div>`;
+  }).join("");
+  document.getElementById("overlay").classList.add("show");
+  openLayer(hideModal);
+}
+function hideModal(){ document.getElementById("overlay").classList.remove("show"); EDIT_ID=null; }
+function closeModal(){ if(document.getElementById("overlay").classList.contains("show")){ history.back(); } }
+async function saveModal(){
+  const row={}; document.querySelectorAll("#modalFields [data-k]").forEach(el=>row[el.dataset.k]=el.value);
+  if(EDIT_ENTITY==="usuarios" && !row.pin){ alert("El usuario necesita un PIN de acceso."); return; }
+  if(EDIT_ENTITY==="asignaciones" && row.punto_id){
+    const p=(await Store.list("puntos")).find(x=>x.codigo===row.punto_id);
+    row.punto_nombre = p ? p.nombre : (row.punto_nombre||"");
+    if(!row.estado) row.estado="Disponible";
+  }
+  if(EDIT_ID) await Store.update(EDIT_ENTITY,EDIT_ID,row); else await Store.insert(EDIT_ENTITY,row);
+  closeModal(); render();
+}
+
+/* ================= LOGIN ================= */
+async function checkGate(){
+  const pin=(document.getElementById("gateInput").value||"").trim();
+  const us=await Store.list("usuarios");
+  const u=us.find(x=>(""+(x.pin||""))===pin && (x.estado||"Activo")!=="Inactivo");
+  if(u){ CURRENT_USER=u; sessionStorage.setItem("rd_user",JSON.stringify(u)); document.getElementById("gate").style.display="none"; layers=[]; startApp(); }
+  else document.getElementById("gateErr").textContent="PIN incorrecto o usuario inactivo";
+}
+function updateUserChip(){ const c=document.getElementById("userChip");
+  if(CURRENT_USER){ c.style.display="flex"; c.innerHTML=`👤 ${esc((CURRENT_USER.nombre||'').split(' ')[0])} · Salir`; } else c.style.display="none"; }
+function logout(){
+  if(!confirm("¿Cerrar sesión?")) return;
+  CURRENT_USER=null; sessionStorage.removeItem("rd_user");
+  document.getElementById("gateInput").value=""; document.getElementById("gateErr").textContent="";
+  document.getElementById("userChip").style.display="none"; CURRENT="inicio";
+  layers=[]; document.getElementById("gate").style.display="flex"; showGateHome();
+}
+function startApp(){ updateUserChip(); renderNav(); render(); resetHistory("inicio"); }
+
+/* ============ HISTORIAL / BOTÓN ATRÁS ============ */
+let layers=[]; let SUPPRESS_NAV=false;
+function openLayer(fn){ layers.push(fn); try{ history.pushState({layer:layers.length},""); }catch(e){} }
+function resetHistory(view){ layers=[]; try{ history.replaceState({view:view},"","#"+view); }catch(e){} }
+function onPop(e){
+  if(layers.length){ const fn=layers.pop(); try{ fn(); }catch(_){}; return; }
+  if(!CURRENT_USER) return;
+  const st=e&&e.state; const target=(st&&st.view)?st.view:"inicio";
+  SUPPRESS_NAV=true; Promise.resolve(go(target)).then(()=>{ SUPPRESS_NAV=false; });
+}
+
+/* ================= INIT ================= */
+async function boot(){
+  initClient();
+  const dot=document.getElementById("modeDot"), txt=document.getElementById("modeTxt");
+  if(ONLINE){ dot.classList.add("on"); txt.textContent="En línea"; } else{ txt.textContent="Demo"; seedDemo(); }
+  await ensureAdmin();
+  const saved=sessionStorage.getItem("rd_user");
+  if(saved){ try{ CURRENT_USER=JSON.parse(saved); }catch(e){} }
+  if(CURRENT_USER){ startApp(); }
+  else{ layers=[]; document.getElementById("gate").style.display="flex"; showGateHome(); }
+}
+document.getElementById("overlay").addEventListener("click",e=>{ if(e.target.id==="overlay") closeModal(); });
+window.addEventListener("popstate", onPop);
+boot();
+</script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-label="Red VZLA">
+<defs><clipPath id="h"><path d="M50 88 C 8 56, 2 30, 24 18 C 39 10, 50 24, 50 24 C 50 24, 61 10, 76 18 C 98 30, 92 56, 50 88 Z"/></clipPath></defs>
+<g clip-path="url(#h)">
+<rect x="0" y="0" width="100" height="37" fill="#FCE300"/>
+<rect x="0" y="37" width="100" height="25" fill="#00247D"/>
+<rect x="0" y="62" width="100" height="38" fill="#CF142B"/>
+</g>
+<g fill="#fff" font-size="7" text-anchor="middle" dominant-baseline="central" font-family="Arial,Helvetica,sans-serif">
+<text x="27" y="47.5">★</text><text x="33.6" y="46">★</text><text x="40.1" y="45">★</text><text x="46.7" y="44.4">★</text>
+<text x="53.3" y="44.4">★</text><text x="59.9" y="45">★</text><text x="66.4" y="46">★</text><text x="73" y="47.5">★</text>
+</g>
+</svg>
